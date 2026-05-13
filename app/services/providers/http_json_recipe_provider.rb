@@ -36,7 +36,7 @@ module Providers
 
     def prompt_for(recipe_request)
       <<~PROMPT
-        Process Recipeの候補をJSONだけで3件返してください。外部レシピサイトの文章をコピーしないでください。
+        Cookflowの候補をJSONだけで3件返してください。外部レシピサイトの文章をコピーしないでください。
         栄養や医療上の保証は書かないでください。肉、魚、卵を使う場合は必ず食品安全の警告をwarningsに入れてください。
 
         必須JSON形式:

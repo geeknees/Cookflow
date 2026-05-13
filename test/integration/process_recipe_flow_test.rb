@@ -1,4 +1,4 @@
-# ABOUTME: Exercises the main Process Recipe request, cooking, and history flow.
+# ABOUTME: Exercises the main Cookflow request, cooking, and history flow.
 # ABOUTME: Covers the Rails routes and HTML pages used by MVP users.
 require "test_helper"
 
@@ -6,7 +6,7 @@ class ProcessRecipeFlowTest < ActionDispatch::IntegrationTest
   test "user generates candidates chooses one cooks and sees history" do
     get root_path
     assert_response :success
-    assert_select "h1", "Process Recipe"
+    assert_select "h1", "Cookflow"
     assert_select "textarea[name='recipe_request[ingredients]']"
 
     post recipe_requests_path, params: {

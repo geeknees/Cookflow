@@ -1,4 +1,4 @@
-# ABOUTME: Verifies the Process Recipe MVP through user-visible controls.
+# ABOUTME: Verifies the Cookflow MVP through user-visible controls.
 # ABOUTME: Covers an end-to-end happy path without relying on JavaScript.
 require "application_system_test_case"
 

@@ -1,4 +1,4 @@
-# ABOUTME: Defines the Process Recipe web routes for requests, recipes, cooking, and history.
+# ABOUTME: Defines the Cookflow web routes for requests, recipes, cooking, and history.
 # ABOUTME: Keeps the MVP navigation resource-oriented for Rails controllers.
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

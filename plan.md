@@ -1,4 +1,4 @@
-# Process Recipe MVP Plan
+# Cookflow MVP Plan
 
 ## Outline
 

@@ -1,12 +1,12 @@
-<%# ABOUTME: Provides the shared HTML shell and navigation for Process Recipe. %>
+<%# ABOUTME: Provides the shared HTML shell and navigation for Cookflow. %>
 <%# ABOUTME: Loads Rails assets and renders page content with mobile-first defaults. %>
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Process Recipe" %></title>
+    <title><%= content_for(:title) || "Cookflow" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Process Recipe">
+    <meta name="application-name" content="Cookflow">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -27,7 +27,7 @@
 
   <body>
     <header class="site-header">
-      <%= link_to "Process Recipe", root_path, class: "brand" %>
+      <%= link_to "Cookflow", root_path, class: "brand" %>
       <nav>
         <%= link_to "履歴", history_path %>
       </nav>
