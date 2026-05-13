@@ -1,0 +1,59 @@
+<%# ABOUTME: Renders detailed process instructions for one generated recipe. %>
+<%# ABOUTME: Provides save and cooking-session actions for the selected candidate. %>
+<% content_for :title, @generated_recipe.title %>
+
+<section class="page-heading">
+  <p class="eyebrow"><%= @generated_recipe.time_minutes %>分・<%= @generated_recipe.difficulty %></p>
+  <h1><%= @generated_recipe.title %></h1>
+  <p><%= @generated_recipe.summary %></p>
+</section>
+
+<div class="action-row">
+  <%= button_to "調理を開始する", generated_recipe_cooking_sessions_path(@generated_recipe), class: "primary-button" %>
+  <%= button_to "保存", generated_recipe_save_path(@generated_recipe), class: "secondary-button" %>
+</div>
+
+<section class="content-section">
+  <h2>材料</h2>
+  <ul class="check-list">
+    <% @generated_recipe.ingredients.each do |ingredient| %>
+      <li><%= ingredient %></li>
+    <% end %>
+  </ul>
+</section>
+
+<section class="content-section">
+  <h2>手順</h2>
+  <ol class="step-list">
+    <% @generated_recipe.steps.each do |step| %>
+      <li><%= step %></li>
+    <% end %>
+  </ol>
+</section>
+
+<section class="content-section">
+  <h2>代替案</h2>
+  <ul>
+    <% @generated_recipe.substitutions.each do |substitution| %>
+      <li><%= substitution %></li>
+    <% end %>
+  </ul>
+</section>
+
+<section class="content-section">
+  <h2>コツ</h2>
+  <ul>
+    <% @generated_recipe.tips.each do |tip| %>
+      <li><%= tip %></li>
+    <% end %>
+  </ul>
+</section>
+
+<section class="content-section warning-section">
+  <h2>注意</h2>
+  <ul>
+    <% @generated_recipe.warnings.each do |warning| %>
+      <li><%= warning %></li>
+    <% end %>
+  </ul>
+</section>

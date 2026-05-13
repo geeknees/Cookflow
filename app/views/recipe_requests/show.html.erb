@@ -1,0 +1,32 @@
+<%# ABOUTME: Shows the three generated recipe candidates for one request. %>
+<%# ABOUTME: Lets the user choose a candidate and continue to the detail page. %>
+<% content_for :title, "レシピ候補" %>
+
+<section class="page-heading">
+  <p class="eyebrow"><%= @recipe_request.time_limit %>・<%= @recipe_request.mood %></p>
+  <h1>レシピ候補</h1>
+  <p><%= @recipe_request.ingredients %></p>
+</section>
+
+<div class="recipe-grid">
+  <% @generated_recipes.each do |recipe| %>
+    <article class="recipe-card">
+      <div class="card-header">
+        <span class="badge"><%= recipe.time_minutes %>分</span>
+        <span class="badge muted"><%= recipe.difficulty %></span>
+      </div>
+
+      <h2><%= recipe.title %></h2>
+      <p><%= recipe.summary %></p>
+
+      <dl class="mini-list">
+        <dt>使う材料</dt>
+        <dd><%= recipe.used_ingredients.join("、") %></dd>
+        <dt>足すとよいもの</dt>
+        <dd><%= recipe.missing_ingredients.presence&.join("、") || "なし" %></dd>
+      </dl>
+
+      <%= button_to "これを作る", generated_recipe_path(recipe), method: :get, class: "primary-button full-width" %>
+    </article>
+  <% end %>
+</div>

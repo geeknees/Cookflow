@@ -1,0 +1,75 @@
+<%# ABOUTME: Renders the Japanese home form for cooking constraints and ingredients. %>
+<%# ABOUTME: Submits a recipe request that generates three AI-backed candidates. %>
+<% content_for :title, "Process Recipe" %>
+
+<section class="hero">
+  <p class="eyebrow">AI-first cooking assistant</p>
+  <h1>Process Recipe</h1>
+  <p>いまある材料と状況から、調理中に調整できるレシピ候補を作ります。</p>
+</section>
+
+<%= form_with model: @recipe_request, class: "stack form-panel" do |form| %>
+  <% if @recipe_request.errors.any? %>
+    <div class="error-box">
+      <p>入力を確認してください</p>
+      <ul>
+        <% @recipe_request.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :ingredients, "材料" %>
+    <%= form.text_area :ingredients, rows: 5, placeholder: "例: 卵、玉ねぎ、米、豆腐" %>
+  </div>
+
+  <div class="two-column">
+    <div class="field">
+      <%= form.label :servings, "人数" %>
+      <%= form.select :servings, (1..6).map { |count| ["#{count}人分", count] } %>
+    </div>
+
+    <div class="field">
+      <%= form.label :time_limit, "時間" %>
+      <%= form.select :time_limit, RecipeRequest::TIME_LIMITS %>
+    </div>
+  </div>
+
+  <div class="two-column">
+    <div class="field">
+      <%= form.label :mood, "気分" %>
+      <%= form.select :mood, RecipeRequest::MOODS %>
+    </div>
+
+    <div class="field">
+      <%= form.label :skill_level, "スキル" %>
+      <%= form.select :skill_level, RecipeRequest::SKILL_LEVELS %>
+    </div>
+  </div>
+
+  <fieldset class="field">
+    <legend>使える道具</legend>
+    <div class="checkbox-grid">
+      <% RecipeRequest::TOOL_OPTIONS.each do |tool| %>
+        <label class="checkbox-label">
+          <%= check_box_tag "recipe_request[tools][]", tool, @recipe_request.tools.include?(tool), id: "recipe_request_tool_#{tool}" %>
+          <span><%= tool %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <%= form.label :avoid_ingredients, "避けたい材料" %>
+    <%= form.text_field :avoid_ingredients, placeholder: "例: 牛乳、辛いもの" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :notes, "メモ" %>
+    <%= form.text_area :notes, rows: 3, placeholder: "例: 洗い物を少なく、子どもも食べる" %>
+  </div>
+
+  <%= form.submit "レシピを考える", class: "primary-button" %>
+<% end %>

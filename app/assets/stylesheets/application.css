@@ -1,10 +1,329 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+/* ABOUTME: Defines the mobile-first visual design for Process Recipe.
+ * ABOUTME: Styles forms, recipe cards, chat messages, and history lists.
  */
+
+:root {
+  --background: #f8f7f3;
+  --surface: #ffffff;
+  --text: #202124;
+  --muted: #666b73;
+  --line: #d7d3c8;
+  --primary: #1f6f5b;
+  --primary-dark: #164c40;
+  --accent: #b3422f;
+  --soft: #eef4ed;
+  --warning: #fff2d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary-dark);
+}
+
+.site-header {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.page {
+  margin: 0 auto;
+  max-width: 920px;
+  padding: 22px 16px 48px;
+}
+
+.hero,
+.page-heading {
+  margin-bottom: 20px;
+}
+
+.hero h1,
+.page-heading h1 {
+  font-size: 2.1rem;
+  line-height: 1.1;
+  margin: 4px 0 10px;
+}
+
+.hero p,
+.page-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.form-panel,
+.content-section,
+.chat-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+label,
+legend {
+  font-weight: 700;
+}
+
+input[type="text"],
+textarea,
+select {
+  background: #fff;
+  border: 1px solid #bcb8ad;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  min-height: 44px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.two-column {
+  display: grid;
+  gap: 14px;
+}
+
+.checkbox-grid,
+.rating-options {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.checkbox-label,
+.radio-label {
+  align-items: center;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  min-height: 46px;
+  padding: 11px 16px;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: #fff;
+}
+
+.secondary-button {
+  background: #efe7dc;
+  color: #3a2a1c;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.recipe-grid,
+.history-list {
+  display: grid;
+  gap: 14px;
+}
+
+.recipe-card,
+.history-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.recipe-card h2,
+.history-item h3,
+.content-section h2,
+.chat-panel h2 {
+  margin: 0 0 8px;
+}
+
+.card-header,
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  background: var(--soft);
+  border-radius: 999px;
+  color: var(--primary-dark);
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 4px 9px;
+}
+
+.muted,
+.muted-text {
+  color: var(--muted);
+}
+
+.mini-list {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 7em 1fr;
+}
+
+.mini-list dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.mini-list dd {
+  margin: 0;
+}
+
+.check-list,
+.step-list {
+  padding-left: 1.3rem;
+}
+
+.content-section {
+  margin-top: 16px;
+}
+
+.compact {
+  padding-bottom: 8px;
+}
+
+.warning-section {
+  background: var(--warning);
+}
+
+.messages {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+
+.message {
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.message.user {
+  background: var(--soft);
+}
+
+.message.assistant {
+  background: #eef0f5;
+}
+
+.message p {
+  margin: 0;
+}
+
+.message-role {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.message-form {
+  display: grid;
+  gap: 12px;
+}
+
+.flash,
+.error-box {
+  border-radius: 8px;
+  margin: 0 0 16px;
+  padding: 12px;
+}
+
+.notice {
+  background: var(--soft);
+}
+
+.alert,
+.error-box {
+  background: #ffe5df;
+  border: 1px solid #f0b2a6;
+}
+
+.empty-state {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+@media (min-width: 720px) {
+  .page {
+    padding-top: 34px;
+  }
+
+  .hero h1,
+  .page-heading h1 {
+    font-size: 3rem;
+  }
+
+  .two-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recipe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

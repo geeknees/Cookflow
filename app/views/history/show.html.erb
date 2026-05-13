@@ -1,0 +1,49 @@
+<%# ABOUTME: Renders saved recipes and completed cooking sessions for the user. %>
+<%# ABOUTME: Shows ratings and memos from past cooked recipes. %>
+<% content_for :title, "履歴" %>
+
+<section class="page-heading">
+  <p class="eyebrow">History</p>
+  <h1>履歴</h1>
+  <p>生成した候補と、作ったレシピを確認できます。</p>
+</section>
+
+<section class="content-section">
+  <h2>作ったレシピ</h2>
+
+  <% if @completed_sessions.any? %>
+    <div class="history-list">
+      <% @completed_sessions.each do |session| %>
+        <article class="history-item">
+          <h3><%= link_to session.generated_recipe.title, generated_recipe_path(session.generated_recipe) %></h3>
+          <p><strong>評価:</strong> <%= session.rating %></p>
+          <p><strong>メモ:</strong> <%= session.memo.presence || "なし" %></p>
+          <p class="muted-text"><%= l(session.cooked_at, format: :long) %></p>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="empty-state">まだ作ったレシピはありません。</p>
+  <% end %>
+</section>
+
+<section class="content-section">
+  <h2>生成した候補</h2>
+
+  <% if @generated_recipes.any? %>
+    <div class="history-list">
+      <% @generated_recipes.each do |recipe| %>
+        <article class="history-item">
+          <h3><%= link_to recipe.title, generated_recipe_path(recipe) %></h3>
+          <p><%= recipe.summary %></p>
+          <p class="muted-text">
+            <%= recipe.time_minutes %>分・<%= recipe.difficulty %>
+            <%= "・保存済み" if recipe.saved? %>
+          </p>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="empty-state">生成した候補はありません。</p>
+  <% end %>
+</section>

@@ -1,0 +1,64 @@
+<%# ABOUTME: Shows the active cooking assistant chat for a selected recipe. %>
+<%# ABOUTME: Lets users ask adjustment questions and complete cooking feedback. %>
+<% content_for :title, "調理中" %>
+
+<section class="page-heading">
+  <p class="eyebrow"><%= @generated_recipe.title %></p>
+  <h1>調理中</h1>
+  <p>困ったら状態をそのまま書いてください。</p>
+</section>
+
+<section class="content-section compact">
+  <h2>いま作っているレシピ</h2>
+  <ol class="step-list">
+    <% @generated_recipe.steps.each do |step| %>
+      <li><%= step %></li>
+    <% end %>
+  </ol>
+</section>
+
+<section class="chat-panel">
+  <h2>相談</h2>
+
+  <div class="messages">
+    <% @cooking_messages.each do |message| %>
+      <article class="message <%= message.role %>">
+        <p class="message-role"><%= message.role == "user" ? "あなた" : "アシスタント" %></p>
+        <p><%= message.content %></p>
+      </article>
+    <% end %>
+  </div>
+
+  <%= form_with model: [@cooking_session, @cooking_message], class: "message-form" do |form| %>
+    <div class="field">
+      <%= form.label :content, "質問" %>
+      <%= form.text_area :content, rows: 3, placeholder: "例: 玉ねぎが焦げそうです。どうしたらいい？" %>
+    </div>
+    <%= form.submit "相談する", class: "primary-button" %>
+  <% end %>
+</section>
+
+<section class="content-section">
+  <h2>調理完了</h2>
+
+  <%= form_with model: @cooking_session, url: cooking_session_completion_path(@cooking_session), method: :patch, class: "stack" do |form| %>
+    <fieldset class="field">
+      <legend>評価</legend>
+      <div class="rating-options">
+        <% CookingSession::RATINGS.each do |rating| %>
+          <label class="radio-label">
+            <%= form.radio_button :rating, rating %>
+            <span><%= rating %></span>
+          </label>
+        <% end %>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <%= form.label :memo, "作ったメモ" %>
+      <%= form.text_area :memo, rows: 3 %>
+    </div>
+
+    <%= form.submit "完了する", class: "secondary-button" %>
+  <% end %>
+</section>
