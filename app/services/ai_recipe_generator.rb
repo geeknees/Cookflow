@@ -15,10 +15,15 @@ class AiRecipeGenerator
   NONEMPTY_KEYS = %i[title summary difficulty used_ingredients ingredients steps].freeze
 
   def self.default_provider
-    if Rails.env.development? || Rails.env.test?
+    case ENV["COOKFLOW_AI_PROVIDER"]
+    when "mock"
       Providers::MockRecipeProvider.new
-    else
+    when "http_json"
       Providers::HttpJsonRecipeProvider.new
+    when "openai", nil, ""
+      Rails.env.test? ? Providers::MockRecipeProvider.new : Providers::OpenaiRecipeProvider.new
+    else
+      raise InvalidResponseError, "COOKFLOW_AI_PROVIDER must be openai, mock, or http_json"
     end
   end
 
